@@ -1,0 +1,9 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  outfit: one
+  garment: one
+
+two:
+  outfit: two
+  garment: two

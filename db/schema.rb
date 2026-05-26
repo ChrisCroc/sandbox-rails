@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_05_26_090715) do
+ActiveRecord::Schema[8.1].define(version: 2026_05_26_094624) do
   create_table "garments", force: :cascade do |t|
     t.string "clothing_type"
     t.string "color"
@@ -22,6 +22,24 @@ ActiveRecord::Schema[8.1].define(version: 2026_05_26_090715) do
     t.index ["user_id"], name: "index_garments_on_user_id"
   end
 
+  create_table "outfit_garments", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.integer "garment_id", null: false
+    t.integer "outfit_id", null: false
+    t.datetime "updated_at", null: false
+    t.index ["garment_id"], name: "index_outfit_garments_on_garment_id"
+    t.index ["outfit_id"], name: "index_outfit_garments_on_outfit_id"
+  end
+
+  create_table "outfits", force: :cascade do |t|
+    t.string "category"
+    t.datetime "created_at", null: false
+    t.string "name"
+    t.datetime "updated_at", null: false
+    t.integer "user_id", null: false
+    t.index ["user_id"], name: "index_outfits_on_user_id"
+  end
+
   create_table "users", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
@@ -29,4 +47,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_05_26_090715) do
   end
 
   add_foreign_key "garments", "users"
+  add_foreign_key "outfit_garments", "garments"
+  add_foreign_key "outfit_garments", "outfits"
+  add_foreign_key "outfits", "users"
 end
