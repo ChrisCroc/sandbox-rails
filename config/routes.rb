@@ -11,6 +11,10 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
-
+  get "/auth_exo/login", to: "auth_exo_sessions#new", as: :auth_exo_login
+  post "/auth_exo/login", to: "auth_exo_sessions#create"
+  delete "/auth_exo/logout", to: "auth_exo_sessions#destroy", as: :auth_exo_logout
+  get "auth_exo/secret", to: "auth_exo_pages#secret", as: :auth_exo_secret
   get "/", to: "pages#home"
 end
+  

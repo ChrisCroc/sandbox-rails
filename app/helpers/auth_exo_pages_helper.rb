@@ -1,0 +1,2 @@
+module AuthExoPagesHelper
+end
